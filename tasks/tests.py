@@ -63,7 +63,7 @@ class TaskSecurityAndLogicTests(TestCase):
 
     def test_nonexistent_id_returns_404(self):
         self.client.login(username='user1', password='password123')
-        self.assertEqual(self.client.get(reverse('tasks:task_edit', args=)).status_code, 404)
+        self.assertEqual(self.client.get(reverse('tasks:task_edit', args=[99999])).status_code, 404)
 
     def test_toggle_task_status(self):
         self.client.login(username='user1', password='password123')
